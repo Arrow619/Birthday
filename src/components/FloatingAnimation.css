@@ -1,0 +1,31 @@
+.floating-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* Allows clicking through it */
+  z-index: 9999;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255,192,203,0.3) 0%, rgba(255,240,245,0) 100%);
+}
+
+.float-shape {
+  position: absolute;
+  bottom: -50px; /* Start below the screen */
+  opacity: 0.8;
+  animation-name: floatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-110vh); /* Move all the way to the top and off-screen */
+    opacity: 0;
+  }
+}
